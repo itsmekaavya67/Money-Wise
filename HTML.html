@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--used chatgpt here-->
+    <title>MoneyWise - Pocket Money Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+       <!--Topic-->
+       <div class="logo-heading">
+    <span class="dollar-icon">💵</span>
+    <h1>MONEYWISE</h1>
+       </div>
+        <p>Your Money. Your Goals. Your Future.</p>
+        <!-- End of Topic-->
+    
+        <!-- Financial Status-->
+        <section>
+    <h2>Your Financial Status</h2>
+    <div>
+        <h3>Total Income</h3>
+        <p id="total-income">₹0</p>
+    </div>
+    <div>
+        <h3>Total Expenditure</h3>
+        <p id="total-expense">₹0</p>
+    </div>
+    <div>
+        <h3>Current Balance</h3>
+        <p id="current-balance">₹0</p>
+    </div>
+</section>
+        <!-- End of Financial Status-->
+    
+    <h2>Add New Transaction</h2>   
+         <form id="transaction-form">
+         <!--Transaction Date-->
+         <label for="transaction-date">Date</label>
+         <input type="date" id="transaction-date" required>
+         <!--Transaction Type-->
+         <label for="transaction-type"> Money In or Money Out</label>
+         <select id="transaction-type" required>
+         <option value="">Select Transaction Type</option>
+         <option value="income">Money Received</option>
+         <option value="expense">Money Spent</option>
+        </select>
+         <!--Transaction Category-->
+         <label for="transaction-category">Transaction Category</label>
+         <select id="transaction-category" required>
+         <option value="">Select Category</option>
+         <option value="Pocket Money">Pocket Money</option>
+         <option value="Food and Snacks">Food and Snacks</option>
+         <option value="Travel">Travel</option>
+         <option value="Books">Books</option>
+         <option value="Entertainment">Entertainment</option>
+         <option value="Others">Others</option>
+         </select>
+         <!--Transaction Amount-->
+         <label for="transaction-amount">Amount (₹)</label>
+         <input
+               type="number"
+               id="transaction-amount"
+              placeholder="Enter amount in rupees"
+               min="0.01"
+               step="0.01"
+              required
+         >
+         <label for="transaction-note">Note (Optional)</label>
+         <input
+               type="text"
+               id="transaction-note"
+               placeholder="What was this transaction for?"
+         >
+        <!--Submit Button For Transaction-->
+        <button type="submit">Add Transaction</button> 
+        </form>
+        <section>
+            <!--Table to show the user's data(used ChatGPT)-->
+    <h2>Transaction History</h2>
+
+<!-- Transaction Filters -->
+<h3>Find Transactions</h3>
+
+<label for="filter-category">Filter by Category:</label>
+<select id="filter-category">
+    <option value="">All Categories</option>
+    <option value="Pocket Money">Pocket Money</option>
+    <option value="Food and Snacks">Food and Snacks</option>
+    <option value="Travel">Travel</option>
+    <option value="Books">Books</option>
+    <option value="Entertainment">Entertainment</option>
+    <option value="Others">Others</option>
+</select>
+
+<label for="filter-start-date">From Date:</label>
+<input type="date" id="filter-start-date">
+
+<label for="filter-end-date">To Date:</label>
+<input type="date" id="filter-end-date">
+
+<label for="search-transaction">Search:</label>
+<input type="text" id="search-transaction"
+placeholder="Search category or note">
+
+<button type="button" id="clear-filters">Clear Filters</button>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Note</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="transaction-list">
+        </tbody>
+    </table>
+        </section>
+       <!-- End Of Table(used ChatGPT) --> 
+       <!--User's Saving Goal-->
+    <form id="goal-form">
+    <section>
+    <h2>My Savings Goal</h2>
+    <label for="goal-amount">Target Amount (₹)</label>
+    <input
+          type="number"
+          id="goal-amount"
+          placeholder="Enter your savings target"
+          min="0.01"
+          step="0.01"
+          required
+    >
+    <label for="goal-date">Target Date</label>
+    <input type="date" id="goal-date" required>
+
+    <button type="submit">Set Goal</button>
+    </section>
+    </form>
+    <div id="goal-progress">
+    Your savings progress will appear here.
+    </div>
+        <!-- End Of User's Saving Goal-->
+
+<!-- Monthly Spending Budget -->
+<section id="monthly-budget-section">
+    <h2>Monthly Spending Budget</h2>
+
+    <form id="monthly-budget-form">
+        <label for="monthly-budget-amount">
+            Set Your Monthly Budget (₹)
+        </label>
+
+        <input
+            type="number"
+            id="monthly-budget-amount"
+            placeholder="Enter monthly budget"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <button type="submit">Set Budget</button>
+    </form>
+
+    <p id="monthly-budget-status">
+        Set a monthly budget to track your spending.
+    </p>
+</section>
+
+<!-- No-Spend Streak -->
+<section>
+    <h2>No-Spend Streak</h2>
+    <p id="no-spend-streak">
+        Your no-spend streak will appear here.
+    </p>
+</section>
+
+<!-- Savings Milestones -->
+<section>
+    <h2>Savings Milestones</h2>
+    <p id="savings-badges">
+        Set a savings goal to unlock your milestones!
+    </p>
+</section>
+
+        <!--User's Spending Portion-->
+<section>
+    <h2>Understand Your Spending</h2>
+    <div id="spending-chart">
+        <p>Your spending breakdown will appear here.</p>
+    </div>
+</section>
+       <!-- End Of User's Spending Portion-->
+        
+       <!-- Smart Alerts-->
+        <section>
+    <h2>Smart Alerts</h2>
+
+    <div id="smart-alerts">
+        <p>Your money-saving insights will appear here.</p>
+    </div>
+</section>
+       <!-- End Of Smart Alert-->
+
+    <script src="script.js"></script>
+    </body>
+</html>
